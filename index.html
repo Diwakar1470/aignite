@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIGNITE | 24H Hackathon Countdown</title>
+
+  <!-- Tailwind CDN (SAFE) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: #0a0a0c;
+      color: white;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glow-text {
+      text-shadow: 0 0 20px rgba(139,92,246,.5);
+    }
+    .glass {
+      background: rgba(255,255,255,.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+  </style>
+</head>
+
+<body class="flex items-center justify-center p-4">
+
+  <!-- Background blobs -->
+  <div class="fixed inset-0 -z-10 opacity-20">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-purple-600 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-pink-600 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="max-w-4xl w-full text-center space-y-10 py-10">
+
+    <!-- Header -->
+    <header class="space-y-4">
+      <div class="inline-block px-4 py-1 text-xs font-bold tracking-widest text-purple-400 border border-purple-500/30 rounded-full bg-purple-500/10">
+        Global Challenge
+      </div>
+
+      <h1 class="text-6xl md:text-9xl font-bold italic glow-text">
+        AIGNITE
+      </h1>
+
+      <p class="text-gray-400 text-lg md:text-2xl max-w-lg mx-auto">
+        24 Hours of Innovation. Fueling the future of intelligence.
+      </p>
+    </header>
+
+    <!-- Countdown -->
+    <div class="glass rounded-3xl p-8 md:p-12 relative">
+
+      <div id="status-tag" class="absolute -top-4 left-1/2 -translate-x-1/2 px-6 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-gradient-to-r from-purple-500 to-pink-500 shadow-lg">
+        System Initializing
+      </div>
+
+      <div class="grid grid-cols-3 gap-6 mt-6">
+        <div>
+          <div id="hours" class="text-5xl md:text-8xl mono font-bold">00</div>
+          <div class="text-gray-500 text-xs mt-2 uppercase">Hours</div>
+        </div>
+        <div>
+          <div id="minutes" class="text-5xl md:text-8xl mono font-bold">00</div>
+          <div class="text-gray-500 text-xs mt-2 uppercase">Minutes</div>
+        </div>
+        <div>
+          <div id="seconds" class="text-5xl md:text-8xl mono font-bold text-purple-500">00</div>
+          <div class="text-gray-500 text-xs mt-2 uppercase">Seconds</div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="mt-12 space-y-3">
+        <div class="flex justify-between text-[10px] uppercase text-gray-500 font-bold">
+          <span>Started 11:00 AM</span>
+          <span id="progress-percent" class="text-purple-400">0%</span>
+          <span>Ends 11:00 AM</span>
+        </div>
+
+        <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+          <div id="progress-fill" class="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-1000" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+      <div class="glass p-4 rounded-xl">
+        <div class="text-gray-500 text-xs uppercase">Status</div>
+        <div id="live-indicator" class="font-bold text-green-400">SYSTEM LIVE</div>
+      </div>
+      <div class="glass p-4 rounded-xl">
+        <div class="text-gray-500 text-xs uppercase">Phase</div>
+        <div class="font-bold">Building Era</div>
+      </div>
+      <div class="glass p-4 rounded-xl">
+        <div class="text-gray-500 text-xs uppercase">Participants</div>
+        <div class="font-bold">Global Scale</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function update() {
+      const now = new Date();
+      const start = new Date(); start.setHours(11,0,0,0);
+      const end = new Date(start); end.setDate(end.getDate()+1);
+
+      const remain = end - now;
+      const elapsed = now - start;
+      const total = end - start;
+
+      if (remain <= 0) {
+        set(0,0,0,100);
+        return;
+      }
+
+      const h = Math.floor(remain / 3600000);
+      const m = Math.floor((remain % 3600000) / 60000);
+      const s = Math.floor((remain % 60000) / 1000);
+      const p = Math.min(100, (elapsed / total) * 100);
+
+      set(h,m,s,p);
+    }
+
+    function set(h,m,s,p){
+      hours.textContent = String(h).padStart(2,'0');
+      minutes.textContent = String(m).padStart(2,'0');
+      seconds.textContent = String(s).padStart(2,'0');
+      progressFill.style.width = p + '%';
+      progressPercent.textContent = p.toFixed(1) + '%';
+    }
+
+    update();
+    setInterval(update,1000);
+  </script>
+</body>
+</html>
