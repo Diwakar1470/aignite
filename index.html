@@ -112,6 +112,12 @@
   </div>
 
   <script>
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const progressFill = document.getElementById('progress-fill');
+    const progressPercent = document.getElementById('progress-percent');
+
     function update() {
       const now = new Date();
       const start = new Date(); start.setHours(11,0,0,0);
@@ -135,9 +141,9 @@
     }
 
     function set(h,m,s,p){
-      hours.textContent = String(h).padStart(2,'0');
-      minutes.textContent = String(m).padStart(2,'0');
-      seconds.textContent = String(s).padStart(2,'0');
+      hoursEl.textContent = String(h).padStart(2,'0');
+      minutesEl.textContent = String(m).padStart(2,'0');
+      secondsEl.textContent = String(s).padStart(2,'0');
       progressFill.style.width = p + '%';
       progressPercent.textContent = p.toFixed(1) + '%';
     }
